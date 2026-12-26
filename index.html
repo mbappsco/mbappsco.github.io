@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MB Apps Co. · Little apps with a lot of character</title>
-<meta name="description" content="MB Apps Co. is an independent Android developer. Games: Duck Duck Fly, Cozy Cart, Hush, Food Tower Smash, Box Count and Fart, Race, Laugh Together. Everyday apps for focus, eyes, breathing, screen time and rent. Free to install.">
+<meta name="description" content="MB Apps Co. is an independent Android developer. Games: Duck Duck Fly, Cozy Cart, Tight Spot, Hush, Food Tower Smash, Box Count and Fart, Race, Laugh Together. Everyday apps for focus, eyes, breathing, screen time and rent. Free to install.">
 <link rel="canonical" href="https://mbappsco.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MB Apps Co.">
 <meta property="og:title" content="MB Apps Co. · Little apps with a lot of character">
-<meta property="og:description" content="Six games to play and six apps that help, from farting hippos to calmer breathing. For Android, free to install.">
+<meta property="og:description" content="Seven games to play and six apps that help, from farting hippos to calmer breathing. For Android, free to install.">
 <meta property="og:url" content="https://mbappsco.github.io/">
 <meta property="og:image" content="https://mbappsco.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,6 +23,7 @@
  {"@type":"Organization","@id":"https://mbappsco.github.io/#org","name":"MB Apps Co.","url":"https://mbappsco.github.io/","logo":"https://mbappsco.github.io/assets/logo.svg","email":"mbapps.co@gmail.com"},
  {"@type":"MobileApplication","name":"Duck Duck Fly: Circle Puzzle","url":"https://mbappsco.github.io/duck-duck-fly/","image":"https://mbappsco.github.io/assets/duck-duck-fly.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://mbappsco.github.io/#org"}},
  {"@type":"MobileApplication","name":"Cozy Cart","url":"https://mbappsco.github.io/spot-dash/","image":"https://mbappsco.github.io/assets/cozy-cart.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.spotdash.game","publisher":{"@id":"https://mbappsco.github.io/#org"}},
+ {"@type":"MobileApplication","name":"Tight Spot: Parking Practice","url":"https://play.google.com/store/apps/details?id=com.mbappsco.tightspot","image":"https://mbappsco.github.io/assets/tight-spot.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.mbappsco.tightspot","publisher":{"@id":"https://mbappsco.github.io/#org"}},
  {"@type":"MobileApplication","name":"Food Tower Smash: Block Blast","url":"https://mbappsco.github.io/teeter-smash/","image":"https://mbappsco.github.io/assets/teeter-smash.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.teetersmash.game","publisher":{"@id":"https://mbappsco.github.io/#org"}},
  {"@type":"MobileApplication","name":"Fart, Race, Laugh Together","url":"https://mbappsco.github.io/fart-together/","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.fartogether.game","publisher":{"@id":"https://mbappsco.github.io/#org"}},
  {"@type":"MobileApplication","name":"Box Count: Quick Counting Game","url":"https://mbappsco.github.io/box-count/","image":"https://mbappsco.github.io/assets/box-count.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=io.github.rajbb429.boxcount","publisher":{"@id":"https://mbappsco.github.io/#org"}},
@@ -235,6 +236,32 @@ footer ul a{display:inline-block;padding:4px 0}
   .rt .links a.rt-more{color:#6fe59a}
 }
 @media (prefers-reduced-motion:reduce){.rt-pill,.rt-n b,.rt-lv b{animation:none}.rt-n b:first-child,.rt-lv b:first-child{opacity:1}.rt-pill{background:#2fd159}.rt-racc{transition:none}}
+/* Tight Spot: a warm toy-town street from above. The teal car pulls up, reverses into the gap and straightens, over and over */
+.tsp{display:flex;flex-direction:column;background:#fbf6ec;color:#142031;border:1px solid #e2d8c6;border-radius:22px;overflow:hidden;box-shadow:0 16px 34px -14px rgba(70,55,35,.45)}
+.tsp-road{position:relative;display:block;height:138px;overflow:hidden;background:#b9aea1}
+.tsp-road svg{position:absolute;inset:0;width:100%;height:100%}
+.tsp-car{transform:translate(172px,37px);animation:tspCar 9s ease-in-out infinite}
+.tsp-bay{stroke:#f5c12e;fill:rgba(245,193,46,.22);animation:tspBay 9s linear infinite}
+.tsp-say{position:absolute;right:12px;bottom:12px;height:26px;width:178px;background:rgba(20,26,34,.86);border-radius:9px;font-weight:700;font-size:12px;line-height:26px;color:#fff}
+.tsp-say b{position:absolute;inset:0;text-align:center;white-space:nowrap;font-weight:700;opacity:0;animation:9s steps(1,end) infinite}
+.tsp-say b:nth-child(1){animation-name:tspS1}.tsp-say b:nth-child(2){animation-name:tspS2}.tsp-say b:nth-child(3){animation-name:tspS3}.tsp-say b:nth-child(4){animation-name:tspS4;color:#ffd45a}
+@keyframes tspCar{0%{transform:translate(-40px,73px) rotate(0);animation-timing-function:ease-out}22%,30%{transform:translate(240px,73px) rotate(0)}30%{animation-timing-function:ease-in}40%{transform:translate(214px,66px) rotate(22deg);animation-timing-function:linear}48%{transform:translate(192px,53px) rotate(29deg);animation-timing-function:linear}56%{transform:translate(176px,42px) rotate(13deg);animation-timing-function:ease-out}62%,92%{transform:translate(172px,37px) rotate(0);opacity:1}96%,100%{transform:translate(172px,37px) rotate(0);opacity:0}}
+@keyframes tspBay{0%,62%{stroke:#f5c12e;fill:rgba(245,193,46,.22)}64%,94%{stroke:#2aa866;fill:rgba(42,168,102,.32)}98%,100%{stroke:#f5c12e;fill:rgba(245,193,46,.22)}}
+@keyframes tspS1{0%{opacity:1}30%,100%{opacity:0}}@keyframes tspS2{0%{opacity:0}30%{opacity:1}48%,100%{opacity:0}}@keyframes tspS3{0%{opacity:0}48%{opacity:1}62%,100%{opacity:0}}@keyframes tspS4{0%{opacity:0}62%{opacity:1}96%,100%{opacity:0}}
+.tsp-icon{position:absolute;z-index:2;left:20px;bottom:0;width:64px;height:64px;border-radius:16px 16px 0 0;box-shadow:0 0 0 2px #fbf6ec}
+.tsp-body{padding:16px 22px 22px;display:flex;flex-direction:column;flex:1}
+.tsp-body .tsp-kicker{flex:none;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1c5cb8}
+.tsp h3{margin:0 0 8px;font:900 38px/1 Gabarito,Figtree,system-ui,sans-serif;letter-spacing:-.02em}
+.tsp h3 a{color:#142031;text-decoration:none}
+.tsp-body p{color:#565f6c;margin:0 0 12px;font-size:15px;flex:1}
+.tsp-tags{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tsp-tags li{font-size:12px;font-weight:700;background:#e4ecf8;color:#174a94;border-radius:7px;padding:3px 9px}
+.tsp-cta{display:flex}
+.tsp-play{display:inline-flex;align-items:center;gap:8px;background:#1c5cb8;color:#fff;text-decoration:none;border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px;box-shadow:0 4px 0 #123f82;transition:transform .12s}
+.tsp-play:hover{transform:translateY(-2px)}
+.tsp-play svg{width:18px;height:18px}
+.tsp a:focus-visible{outline-color:#1c5cb8}
+@media (prefers-reduced-motion:reduce){.tsp-car,.tsp-bay,.tsp-say b{animation:none}.tsp-bay{stroke:#2aa866;fill:rgba(42,168,102,.32)}.tsp-say b:nth-child(4){opacity:1}.tsp-play{transition:none}}
 /* Food Tower Smash: a picnic table under a blue sky, with a ball on its way into the pile */
 @font-face{font-family:"Lilita One";src:url(teeter-smash/fonts/lilita-one-400.woff2) format("woff2");font-display:swap}
 .ts{display:flex;flex-direction:column;background:#fff7ea;color:#2b1d3a;border:3px solid #2b1d3a;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 #2b1d3a}
@@ -501,7 +528,7 @@ footer ul a{display:inline-block;padding:4px 0}
   <div class="wrap hero-copy">
     <h1>Little apps with a lot of character.</h1>
     <div class="hero-say">
-      <p>Six games and six handy apps for Android, and no two feel alike. All free to install.</p>
+      <p>Seven games and six handy apps for Android, and no two feel alike. All free to install.</p>
       <div class="row"><a class="btn" href="#games">See the games</a><a class="btn ghost" href="#apps">See the apps</a><button class="btn ghost" id="shake" type="button" hidden>Shake them up</button></div>
     </div>
   </div>
@@ -512,6 +539,7 @@ footer ul a{display:inline-block;padding:4px 0}
       <li><a href="box-count/" title="Box Count"><img src="assets/box-count.png" alt="Box Count" width="132" height="132"></a></li>
       <li><a href="reel-tracker/" title="Reel Tracker"><img src="assets/reel-tracker.png" alt="Reel Tracker" width="132" height="132"></a></li>
       <li><a href="hush/" title="Hush: Night Shift Escape"><img src="assets/hush.png" alt="Hush: Night Shift Escape" width="132" height="132"></a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.mbappsco.tightspot" title="Tight Spot"><img src="assets/tight-spot.png" alt="Tight Spot" width="132" height="132"></a></li>
       <li><a href="screen-distance/" title="Screen Distance"><img src="assets/screen-distance.png" alt="Screen Distance" width="132" height="132"></a></li>
       <li><a href="teeter-smash/" title="Food Tower Smash"><img src="assets/teeter-smash.png" alt="Food Tower Smash" width="132" height="132"></a></li>
       <li><a href="kiraya/" title="Kiraya"><img src="assets/kiraya.png" alt="Kiraya" width="132" height="132"></a></li>
@@ -523,7 +551,7 @@ footer ul a{display:inline-block;padding:4px 0}
 
 <section id="games"><div class="wrap">
   <h2>Games</h2>
-  <p class="lead">A pond to clear, a basket to pack, a tower to topple, a river to race and a night shift to survive.</p>
+  <p class="lead">A pond to clear, a basket to pack, a car to park, a tower to topple, a river to race and a night shift to survive.</p>
   <div class="grid six">
     <article class="ddf" aria-labelledby="ddf-title">
       <a class="ddf-pond" href="duck-duck-fly/" tabindex="-1" aria-hidden="true">
@@ -554,6 +582,22 @@ footer ul a{display:inline-block;padding:4px 0}
         <div class="sp-cta">
           <a class="sp-play" href="https://play.google.com/store/apps/details?id=com.spotdash.game"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
           <a class="sp-more" href="spot-dash/">Pack a basket <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="tsp" aria-labelledby="tsp-title">
+      <a class="tsp-road" href="https://play.google.com/store/apps/details?id=com.mbappsco.tightspot" tabindex="-1" aria-hidden="true">
+        <svg viewBox="-20 0 360 138" preserveAspectRatio="xMidYMid slice"><path fill="#ddd4c6" d="M-200 0h760v20h-760z"/><path stroke="#f3ede2" stroke-width="3" d="M-200 21h760"/><circle cx="-52" cy="2" r="13" fill="#6f8447"/><circle cx="-55" cy="-1" r="6" fill="#93a566"/><circle cx="-8" cy="0" r="14" fill="#6f8447"/><circle cx="-11" cy="-3" r="7" fill="#93a566"/><circle cx="36" cy="3" r="12" fill="#6f8447"/><circle cx="33" cy="0" r="6" fill="#93a566"/><circle cx="88" cy="0" r="14" fill="#6f8447"/><circle cx="85" cy="-3" r="7" fill="#93a566"/><circle cx="140" cy="2" r="12" fill="#6f8447"/><circle cx="137" cy="-1" r="6" fill="#93a566"/><circle cx="196" cy="0" r="14" fill="#6f8447"/><circle cx="193" cy="-3" r="7" fill="#93a566"/><circle cx="250" cy="3" r="13" fill="#6f8447"/><circle cx="247" cy="0" r="6" fill="#93a566"/><circle cx="300" cy="0" r="14" fill="#6f8447"/><circle cx="297" cy="-3" r="7" fill="#93a566"/><circle cx="352" cy="2" r="12" fill="#6f8447"/><circle cx="349" cy="-1" r="6" fill="#93a566"/><path stroke="#f3ede2" stroke-width="2.5" stroke-dasharray="22 16" d="M-200 96h760"/><g transform="translate(40 37)"><rect x="-27" y="-10" width="54" height="24" rx="7" fill="#3c2d1e" opacity=".22"/><rect x="-26" y="-12" width="52" height="24" rx="7" fill="#b9603a"/><rect x="-26" y="-12" width="52" height="21" rx="7" fill="#e88a5f"/><rect x="-14" y="-9" width="27" height="16" rx="4" fill="#3f4c57"/><rect x="-10" y="-8" width="15" height="14" rx="3" fill="#f2a37d"/><path d="M25-9v4M25 3v4" stroke="#fff6d8" stroke-width="2.4" stroke-linecap="round"/><path d="M-25-9v4M-25 3v4" stroke="#b3271e" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(103 37)"><rect x="-27" y="-10" width="54" height="24" rx="7" fill="#3c2d1e" opacity=".22"/><rect x="-26" y="-12" width="52" height="24" rx="7" fill="#626d79"/><rect x="-26" y="-12" width="52" height="21" rx="7" fill="#8b96a3"/><rect x="-14" y="-9" width="27" height="16" rx="4" fill="#3f4c57"/><rect x="-10" y="-8" width="15" height="14" rx="3" fill="#a9b3bd"/><path d="M25-9v4M25 3v4" stroke="#fff6d8" stroke-width="2.4" stroke-linecap="round"/><path d="M-25-9v4M-25 3v4" stroke="#b3271e" stroke-width="2.4" stroke-linecap="round"/></g><rect class="tsp-bay" x="135" y="24" width="75" height="27" rx="2" stroke-width="2.5" stroke-dasharray="8 5"/><g transform="translate(242 37)"><rect x="-27" y="-10" width="54" height="24" rx="7" fill="#3c2d1e" opacity=".22"/><rect x="-26" y="-12" width="52" height="24" rx="7" fill="#b4718a"/><rect x="-26" y="-12" width="52" height="21" rx="7" fill="#e6a2b8"/><rect x="-14" y="-9" width="27" height="16" rx="4" fill="#3f4c57"/><rect x="-10" y="-8" width="15" height="14" rx="3" fill="#f3c0cf"/><path d="M25-9v4M25 3v4" stroke="#fff6d8" stroke-width="2.4" stroke-linecap="round"/><path d="M-25-9v4M-25 3v4" stroke="#b3271e" stroke-width="2.4" stroke-linecap="round"/></g><g transform="translate(306 37)"><rect x="-27" y="-10" width="54" height="24" rx="7" fill="#3c2d1e" opacity=".22"/><rect x="-26" y="-12" width="52" height="24" rx="7" fill="#bb8d1e"/><rect x="-26" y="-12" width="52" height="21" rx="7" fill="#efbf45"/><rect x="-14" y="-9" width="27" height="16" rx="4" fill="#3f4c57"/><rect x="-10" y="-8" width="15" height="14" rx="3" fill="#f7d679"/><path d="M25-9v4M25 3v4" stroke="#fff6d8" stroke-width="2.4" stroke-linecap="round"/><path d="M-25-9v4M-25 3v4" stroke="#b3271e" stroke-width="2.4" stroke-linecap="round"/></g><g class="tsp-car"><rect x="-27" y="-10" width="54" height="24" rx="7" fill="#3c2d1e" opacity=".22"/><rect x="-26" y="-12" width="52" height="24" rx="7" fill="#3f9c91"/><rect x="-26" y="-12" width="52" height="21" rx="7" fill="#6fd0c4"/><rect x="-14" y="-9" width="27" height="16" rx="4" fill="#3f4c57"/><rect x="-10" y="-8" width="15" height="14" rx="3" fill="#9be4db"/><path d="M25-9v4M25 3v4" stroke="#fff6d8" stroke-width="2.4" stroke-linecap="round"/><path d="M-25-9v4M-25 3v4" stroke="#b3271e" stroke-width="2.4" stroke-linecap="round"/></g></svg>
+        <span class="tsp-say"><b>Pull up beside the car</b><b>Reverse, full lock left</b><b>Now full lock right</b><b>Perfect park ★★★</b></span>
+        <img class="tsp-icon" src="assets/tight-spot.png" alt="" width="64" height="64">
+      </a>
+      <div class="tsp-body">
+        <p class="tsp-kicker">New · Parking practice</p>
+        <h3 id="tsp-title"><a href="https://play.google.com/store/apps/details?id=com.mbappsco.tightspot">Tight Spot</a></h3>
+        <p>Learn to park in the spots everyone avoids. A coach talks you through each turn, then you try it on your own.</p>
+        <ul class="tsp-tags" aria-label="Highlights"><li>6 countries’ tests</li><li>Daily spot</li><li>No ads</li></ul>
+        <div class="tsp-cta">
+          <a class="tsp-play" href="https://play.google.com/store/apps/details?id=com.mbappsco.tightspot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
         </div>
       </div>
     </article>
@@ -742,8 +786,8 @@ footer ul a{display:inline-block;padding:4px 0}
   <h2>How we make&nbsp;things</h2>
   <p class="lead">MB Apps Co. is an independent Android developer. Each app gets its own look, its own page and a straight answer about what it costs.</p>
   <dl class="about">
-    <div><dt>Free to start</dt><dd>All twelve are free to install. Paid extras are optional, and each app’s page says what you get.</dd></div>
-    <div><dt>Honest about ads</dt><dd>Optokinetic Drum, Reel Tracker, Screen Distance, Stillpoint and Ribwork have none. Where a game shows ads, its page tells you.</dd></div>
+    <div><dt>Free to start</dt><dd>All thirteen are free to install. Paid extras are optional, and each app’s page says what you get.</dd></div>
+    <div><dt>Honest about ads</dt><dd>Optokinetic Drum, Reel Tracker, Screen Distance, Stillpoint, Ribwork and Tight Spot have none. Where a game shows ads, its page tells you.</dd></div>
     <div><dt>Your data stays yours</dt><dd>Only Kiraya needs an account, so your rent records survive a lost phone. Every app has its own privacy policy.</dd></div>
   </dl>
 </div></section>
@@ -757,7 +801,7 @@ footer ul a{display:inline-block;padding:4px 0}
 
 <footer><div class="wrap">
   <span>© 2026 MB Apps Co. All rights reserved.</span>
-  <div><b>Privacy policies</b><ul aria-label="Privacy policies"><li><a href="duck-duck-fly/privacy-policy.html">Duck Duck Fly</a></li><li><a href="spot-dash/privacy-policy.html">Cozy Cart</a></li><li><a href="teeter-smash/privacy-policy.html">Food Tower Smash</a></li><li><a href="fart-together/privacy-policy.html">Fart, Race, Laugh Together</a></li><li><a href="box-count/privacy-policy.html">Box Count</a></li><li><a href="hush/privacy-policy.html">Hush</a></li><li><a href="screen-distance/privacy-policy.html">Screen Distance</a></li><li><a href="reel-tracker/privacy-policy.html">Reel Tracker</a></li><li><a href="ribwork/privacy-policy.html">Ribwork</a></li><li><a href="kiraya/privacy-policy.html">Kiraya</a></li><li><a href="optokinetic-drum/privacy-policy.html">Optokinetic Drum</a></li><li><a href="stillpoint/privacy-policy.html">Stillpoint</a></li></ul></div>
+  <div><b>Privacy policies</b><ul aria-label="Privacy policies"><li><a href="duck-duck-fly/privacy-policy.html">Duck Duck Fly</a></li><li><a href="spot-dash/privacy-policy.html">Cozy Cart</a></li><li><a href="tight-spot/privacy-policy.html">Tight Spot</a></li><li><a href="teeter-smash/privacy-policy.html">Food Tower Smash</a></li><li><a href="fart-together/privacy-policy.html">Fart, Race, Laugh Together</a></li><li><a href="box-count/privacy-policy.html">Box Count</a></li><li><a href="hush/privacy-policy.html">Hush</a></li><li><a href="screen-distance/privacy-policy.html">Screen Distance</a></li><li><a href="reel-tracker/privacy-policy.html">Reel Tracker</a></li><li><a href="ribwork/privacy-policy.html">Ribwork</a></li><li><a href="kiraya/privacy-policy.html">Kiraya</a></li><li><a href="optokinetic-drum/privacy-policy.html">Optokinetic Drum</a></li><li><a href="stillpoint/privacy-policy.html">Stillpoint</a></li></ul></div>
 </div></footer>
 <script>
 document.querySelectorAll('.hush-cam').forEach(cam => {

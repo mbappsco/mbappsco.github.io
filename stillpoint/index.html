@@ -48,8 +48,6 @@ h1 .rule{display:block;height:6px;background:var(--ink);margin:20px 0 0;width:10
 .play{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;padding:14px 22px;font-weight:800;font-size:16px;transition:transform .15s}
 .play:hover{transform:translateY(-2px)}
 .play svg{width:20px;height:20px}
-.play.soon{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:12px 20px;cursor:default}
-.play.soon:hover{transform:none}
 .meta{color:var(--soft);font-size:14px}
 /* demo phone: a copy of the app's home screen */
 .demo{display:flex;flex-direction:column;align-items:center;gap:20px}
@@ -163,7 +161,7 @@ footer a{color:var(--soft)}
     <h1>Sit still.<br>Apps go offline.<span class="rule"></span></h1>
     <p class="lead">While you sit and work, the apps that pull you away lose their internet. Get up and walk, and they're back. Scrolling becomes something you do on your feet.</p>
     <div class="cta-row">
-      <span class="play soon">Coming soon to Google Play</span>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.stillpoint.walktoscroll">Get it on Google Play</a>
       <span class="meta">Free · Optional one-time Pro</span>
     </div>
   </div>
@@ -277,8 +275,8 @@ footer a{color:var(--soft)}
 
 <section class="end"><div class="wrap">
   <h2 class="rv">Sit still. <span style="color:var(--red)">■</span><br>Get things done.</h2>
-  <p class="sub rv">Coming soon to Google Play for Android phones.</p>
-  <span class="play soon rv">Coming soon to Google Play</span>
+  <p class="sub rv">Free to install from Google Play, for Android phones.</p>
+  <a class="play rv" href="https://play.google.com/store/apps/details?id=com.stillpoint.walktoscroll">Get it on Google Play</a>
   <p class="note">Made by MB Apps Co.</p>
 </div></section>
 </main>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dollop · A calm colour mixing game</title>
+<meta name="description" content="Drop thick, glossy paint on a marble slab, stir it with a painting knife and match the colour. 120 colours, a new one every day and no timers. Try it in your browser. Free on Google Play for Android.">
+<link rel="canonical" href="https://mbappsco.github.io/dollop/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/dollop.png">
+<meta name="theme-color" content="#ff9133">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MB Apps Co.">
+<meta property="og:title" content="Dollop: mix thick paint, match the colour">
+<meta property="og:description" content="A calm colour mixing game with no timers. Try it in your browser.">
+<meta property="og:url" content="https://mbappsco.github.io/dollop/">
+<meta property="og:image" content="https://mbappsco.github.io/assets/dollop/feature.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Dollop: Colour Mixing Game","operatingSystem":"Android","applicationCategory":"GameApplication","genre":"Puzzle","image":"https://mbappsco.github.io/assets/dollop.png","screenshot":"https://mbappsco.github.io/assets/dollop/feature.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=app.dollop.mix","publisher":{"@type":"Organization","name":"MB Apps Co.","url":"https://mbappsco.github.io/"}}
+</script>
+<style>
+@font-face{font-family:DDFBagel;src:url(../duck-duck-fly/fonts/bagel-fat-one-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DDFFigtree;src:url(../duck-duck-fly/fonts/figtree-latin.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--bg:#f3f2f1;--ink:#3a3452;--soft:#5d5672;--flood:#ff9133;--gold:#f2b632;--head:DDFBagel,ui-rounded,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.55 DDFFigtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.flood{position:relative;z-index:2;background:var(--flood)}
+.flood svg{position:absolute;top:calc(100% - 1px);left:0;width:100%;height:58px;filter:drop-shadow(0 4px 3px rgba(90,45,5,.25));pointer-events:none}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;font-size:15px;font-weight:700}.nav a{text-decoration:none;padding:10px 0}.nav a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(92px,15vw,176px);line-height:.9;margin:0 0 44px -4px}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
+section{padding:68px 0}
+.sub{margin:0 0 32px;max-width:34em;color:var(--soft)}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border:0;border-radius:28px;font:400 20px var(--head);text-decoration:none;cursor:pointer;background:var(--ink);color:#fff;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn svg{width:20px;height:20px}.btn.alt{background:#fff;color:var(--ink)}
+
+/* hero: paint from the game itself, lying on the page */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:0;padding:56px 20px 24px}
+.lead{font-size:clamp(19px,2.2vw,23px);line-height:1.45;margin:0 0 28px;max-width:22em}
+.slab{width:116%;max-width:none;margin:-40px -16% 0 0;align-self:start;--m:linear-gradient(90deg,transparent,#000 12%,#000 82%,transparent),linear-gradient(#000 80%,transparent);-webkit-mask:var(--m);mask:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect}
+
+.try{background:#fff;border-radius:48px;margin:0 max(0px,calc(50vw - 640px))}
+.trybox{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:56px;align-items:center}
+.phone{position:relative;width:min(100%,400px);height:760px;max-height:calc(100dvh - 40px);min-height:600px;margin:0 auto;border-radius:44px;border:10px solid var(--ink);background:var(--bg);overflow:hidden}
+.phone iframe{display:block;width:100%;height:100%;border:0}
+.cover{position:absolute;inset:0;background:url(../assets/dollop/screen-1.webp) 50% 0/cover}
+.cover::before{content:"";position:absolute;inset:0;background:rgba(58,52,82,.42)}
+.cover .btn{position:absolute;left:50%;top:50%;translate:-50% -50%;background:#ffd33f;color:var(--ink);white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.steps b{display:block;font:400 22px/1.2 var(--head)}.steps span{color:var(--soft);font-size:17px}
+
+.win{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center}
+.cards{position:relative;height:370px}
+.card{position:absolute;left:50%;top:22px;width:212px;height:297px;margin-left:-106px;border-radius:18px;background:#fffefb;overflow:hidden;box-shadow:0 18px 30px -10px rgba(45,30,60,.45);transition:transform .25s}
+.card i{display:block;height:70%}.card b{display:block;font:400 25px/1 var(--head);margin:11px 14px 7px;white-space:nowrap}
+.card p{display:flex;justify-content:space-between;align-items:center;margin:0 13px 0 15px;font-size:15px;font-weight:600;line-height:1.3;color:var(--soft)}
+.st{display:flex}.st svg{width:19px;height:19px;fill:#ddd8e2}.s3 svg,.s2 svg:not(:last-child){fill:#ffb51f}
+.a{transform:translateX(-78%) rotate(-11deg)}.b{transform:translateX(80%) rotate(9deg)}.c{transform:translateY(-8px) rotate(-2deg);box-shadow:inset 0 0 0 5px var(--gold),0 22px 34px -10px rgba(45,30,60,.5)}
+.c::after{content:"";position:absolute;inset:0;border:5px solid var(--gold);border-radius:inherit}
+.cards:hover .a{transform:translateX(-86%) rotate(-14deg)}.cards:hover .b{transform:translateX(88%) rotate(12deg)}
+
+/* all 120 targets, laid out like a paint chart */
+.chart{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px}
+.bx h3{font-size:20px;margin-bottom:9px}
+.chips{display:grid;grid-template-columns:repeat(12,1fr);border-radius:12px;overflow:hidden}
+.chips i{height:60px;transition:transform .15s}.chips i:hover{transform:scaleY(1.16)}
+
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 20px 20px;margin:0 -20px}
+.shots figure{margin:0;flex:0 0 min(62%,236px);scroll-snap-align:center}
+.shots img{display:block;width:100%;border-radius:28px;border:6px solid #fff}
+.shots figcaption{font-size:15px;font-weight:700;text-align:center;margin-top:10px;line-height:1.35}
+
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:22px 48px;margin:0}
+.cost dt{font:400 22px/1.2 var(--head)}.cost dd{margin:4px 0 0;color:var(--soft);font-size:17px}
+footer{padding:32px 0 48px;font-size:15px}footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:70px}.slab{width:112%;margin:26px -6% 0 -5%}
+  .trybox,.win{grid-template-columns:1fr;gap:36px}.try{border-radius:36px}
+  .chart,.cost{grid-template-columns:1fr}
+}
+@media (max-width:460px){.try .wrap{padding:0 14px}section{padding:52px 0}.flood svg{height:36px}.hero{padding-top:54px}.hero .btn{padding:0 20px;font-size:18px}.chips{grid-template-columns:repeat(6,1fr)}.chips i{height:46px}
+  .cards{height:300px}.card{scale:.82;transform-origin:50% 0}.a{transform:translateX(-46%) rotate(-10deg)}.b{transform:translateX(46%) rotate(8deg)}.cards:hover .a{transform:translateX(-46%) rotate(-10deg)}.cards:hover .b{transform:translateX(46%) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="flood"><div class="wrap nav"><a href="../">← MB Apps Co.</a><a href="privacy-policy.html">Privacy policy</a></div>
+<svg viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#ff9133" d="M0 0H400V13C388 13 384 20 380 28C376 38 362 38 359 27C356 15 340 11 322 11C300 11 296 17 290 17C280 17 277 11 262 11C240 11 238 40 224 42C209 44 208 14 188 13C168 12 166 22 157 22C146 22 144 12 122 12C100 12 99 31 87 32C74 33 74 13 54 13C36 13 32 20 22 20C12 20 10 13 0 13Z"/></svg></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <h1>Dollop</h1>
+    <p class="lead">Drop thick paint on a marble slab. Stir it with a painting knife. Stop when it matches the colour at the top.</p>
+    <div class="row"><a class="btn" href="https://play.google.com/store/apps/details?id=app.dollop.mix"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.800c0 .5.5.8.9.6l16.300-9.400c.4-.3.4-.9 0-1.200L4.900 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a><a class="btn alt" href="#try">Mix some here</a></div>
+  </div>
+  <img class="slab" src="../assets/dollop/slab.webp" alt="Magenta, red and yellow paint being stirred into orange with a painting knife" width="1060" height="960">
+</div>
+
+<section id="try" class="try"><div class="wrap trybox">
+  <div>
+    <h2>Mix the first 12 colours</h2>
+    <p class="sub">This is the real game, in your browser. Sound on, if you can: the knife scrapes.</p>
+    <ol class="steps">
+      <li><b>Tap a paint</b><span>Each tap drops one dollop. Hold to pour more.</span></li>
+      <li><b>Stir with the knife</b><span>Hold it by the handle and drag until the paint is all one colour.</span></li>
+      <li><b>Press Done</b><span>You get a score out of 100%. A little white or black changes more than you think.</span></li>
+    </ol>
+  </div>
+  <div class="phone" id="phone"><div class="cover"><button class="btn" id="go" type="button">Start mixing</button></div></div>
+</div></section>
+
+<section><div class="wrap win">
+  <div>
+    <h2>Every good match wins a card</h2>
+    <p class="sub" style="margin:0">Earn a star and your mix spins up off the slab as a paint card. Three stars bring out the paper chips. Get 100% without hints and the card has a gold edge.</p>
+  </div>
+  <div class="cards" aria-hidden="true"><div class="card a"><i style="background:#B2A1DD"></i><b>Lilac</b><p><span>91% match</span><span class="st s2"><svg viewBox="0 0 24 24"><path d="M12 2.500c.7 0 1.2.4 1.5 1l2.1 4.500 4.9.6c1.4.2 1.9 1.8.9 2.800l-3.6 3.400 1 4.900c.2 1.300-1.200 2.300-2.400 1.700L12 19l-4.400 2.400c-1.200.6-2.600-.4-2.400-1.700l1-4.900-3.600-3.400c-1-1-.5-2.600.9-2.800l4.900-.6 2.100-4.500c.3-.6.8-1 1.500-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500c.7 0 1.2.4 1.5 1l2.1 4.500 4.9.6c1.4.2 1.9 1.8.9 2.800l-3.6 3.400 1 4.900c.2 1.300-1.200 2.300-2.400 1.700L12 19l-4.400 2.400c-1.200.6-2.600-.4-2.400-1.700l1-4.900-3.600-3.400c-1-1-.5-2.600.9-2.800l4.900-.6 2.100-4.500c.3-.6.8-1 1.500-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500c.7 0 1.2.4 1.5 1l2.1 4.500 4.9.6c1.4.2 1.9 1.8.9 2.800l-3.6 3.400 1 4.900c.2 1.300-1.200 2.300-2.400 1.700L12 19l-4.400 2.400c-1.200.6-2.600-.4-2.400-1.700l1-4.900-3.600-3.400c-1-1-.5-2.600.9-2.800l4.900-.6 2.100-4.500c.3-.6.8-1 1.500-1z"/></svg></span></p></div><div class="card b"><i style="background:#A3D9AB"></i><b>Mint Ice</b><p><span>98% match</span><span class="st s3"><svg viewBox="0 0 24 24"><path d="M12 2.500c.7 0 1.2.4 1.5 1l2.1 4.500 4.9.6c1.4.2 1.9 1.8.9 2.800l-3.6 3.400 1 4.900c.2 1.300-1.200 2.300-2.400 1.700L12 19l-4.400 2.400c-1.200.6-2.600-.4-2.400-1.700l1-4.900-3.600-3.400c-1-1-.5-2.600.9-2.800l4.900-.6 2.100-4.500c.3-.6.8-1 1.500-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500c.7 0 1.2.4 1.5 1l2.1 4.500 4.9.6c1.4.2 1.9 1.8.9 2.800l-3.6 3.400 1 4.900c.2 1.300-1.200 2.300-2.400 1.700L12 19l-4.400 2.400c-1.200.6-2.600-.4-2.400-1.700l1-4.900-3.600-3.400c-1-1-.5-2.600.9-2.800l4.900-.6 2.100-4.500c.3-.6.8-1 1.500-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500c.7 0 1.2.4 1.5 1l2.1 4.500 4.9.6c1.4.2 1.9 1.8.9 2.800l-3.6 3.400 1 4.900c.2 1.300-1.200 2.300-2.400 1.700L12 19l-4.400 2.400c-1.200.6-2.600-.4-2.400-1.700l1-4.900-3.600-3.400c-1-1-.5-2.600.9-2.800l4.900-.6 2.100-4.500c.3-.6.8-1 1.500-1z"/></svg></span></p></div><div class="card c"><i style="background:#FF8D85"></i><b>Watermelon</b><p><span>100% match</span><span class="st s3"><svg viewBox="0 0 24 24"><path d="M12 2.500c.7 0 1.2.4 1.5 1l2.1 4.500 4.9.6c1.4.2 1.9 1.8.9 2.800l-3.6 3.400 1 4.900c.2 1.300-1.200 2.300-2.400 1.700L12 19l-4.400 2.400c-1.200.6-2.600-.4-2.400-1.700l1-4.900-3.600-3.400c-1-1-.5-2.600.9-2.800l4.900-.6 2.100-4.500c.3-.6.8-1 1.500-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500c.7 0 1.2.4 1.5 1l2.1 4.500 4.9.6c1.4.2 1.9 1.8.9 2.800l-3.6 3.400 1 4.900c.2 1.300-1.200 2.300-2.400 1.700L12 19l-4.400 2.400c-1.200.6-2.600-.4-2.400-1.700l1-4.900-3.600-3.400c-1-1-.5-2.600.9-2.800l4.900-.6 2.100-4.500c.3-.6.8-1 1.500-1z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.500c.7 0 1.2.4 1.5 1l2.1 4.500 4.9.6c1.4.2 1.9 1.8.9 2.800l-3.6 3.400 1 4.900c.2 1.300-1.200 2.300-2.400 1.700L12 19l-4.400 2.400c-1.200.6-2.600-.4-2.400-1.700l1-4.900-3.600-3.400c-1-1-.5-2.600.9-2.800l4.900-.6 2.100-4.500c.3-.6.8-1 1.500-1z"/></svg></span></p></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>120 colours in ten paint boxes</h2>
+  <p class="sub">These are all of them. Each box has its own eight paints, so what worked in Tidepool won't work in Spice Market.</p>
+  <div class="chart">
+    <div class="bx"><h3>First Strokes</h3><div class="chips" role="img" aria-label="Apricot Jam, Bubblegum, Lime Peel, Cornflower, Watermelon, Grape Soda, Mint Ice, Rainy Day, Cocoa, Lilac, Terracotta, Dusty Rose"><i style="background:#F79333" title="Apricot Jam"></i><i style="background:#FFA5D7" title="Bubblegum"></i><i style="background:#AECA49" title="Lime Peel"></i><i style="background:#83B5EF" title="Cornflower"></i><i style="background:#FF8D85" title="Watermelon"></i><i style="background:#9F5CAD" title="Grape Soda"></i><i style="background:#A3D9AB" title="Mint Ice"></i><i style="background:#807FA2" title="Rainy Day"></i><i style="background:#64443E" title="Cocoa"></i><i style="background:#B2A1DD" title="Lilac"></i><i style="background:#997360" title="Terracotta"></i><i style="background:#CC97A1" title="Dusty Rose"></i></div></div>
+    <div class="bx"><h3>Tidepool</h3><div class="chips" role="img" aria-label="Shallow Water, Shell Pink, Sea Glass, Anemone, Dune Grass, Starfish, Deep Current, Jellyfish, Driftwood, Blue Heron, Tide Line, Mussel"><i style="background:#96D8D6" title="Shallow Water"></i><i style="background:#FFC4C0" title="Shell Pink"></i><i style="background:#8BB492" title="Sea Glass"></i><i style="background:#BF9DDC" title="Anemone"></i><i style="background:#9AA561" title="Dune Grass"></i><i style="background:#F68069" title="Starfish"></i><i style="background:#286891" title="Deep Current"></i><i style="background:#CF9FC0" title="Jellyfish"></i><i style="background:#AD9C65" title="Driftwood"></i><i style="background:#809FB1" title="Blue Heron"></i><i style="background:#7BA6BF" title="Tide Line"></i><i style="background:#7D72AD" title="Mussel"></i></div></div>
+    <div class="bx"><h3>Orchard</h3><div class="chips" role="img" aria-label="Marmalade, Pear Blossom, Rhubarb, Olive Oil, Raspberry Fool, Fig Skin, Cider, Quince, Damson, Baked Apple, Hazelnut, Bramble"><i style="background:#FF9134" title="Marmalade"></i><i style="background:#FFDEC8" title="Pear Blossom"></i><i style="background:#FA9AB2" title="Rhubarb"></i><i style="background:#AA834D" title="Olive Oil"></i><i style="background:#F7969B" title="Raspberry Fool"></i><i style="background:#65244E" title="Fig Skin"></i><i style="background:#B77844" title="Cider"></i><i style="background:#DFCE68" title="Quince"></i><i style="background:#C990BF" title="Damson"></i><i style="background:#CA7048" title="Baked Apple"></i><i style="background:#B48363" title="Hazelnut"></i><i style="background:#B36C6E" title="Bramble"></i></div></div>
+    <div class="bx"><h3>After Dusk</h3><div class="chips" role="img" aria-label="First Light, Neon Sign, Lavender Fog, Last Orange, Blue Hour, Candle Glow, Moonrise, Velvet, Smoke, Pink Haze, Lamplight, Nightshade"><i style="background:#FF844A" title="First Light"></i><i style="background:#9B4EA2" title="Neon Sign"></i><i style="background:#C4B6F6" title="Lavender Fog"></i><i style="background:#F27D31" title="Last Orange"></i><i style="background:#323978" title="Blue Hour"></i><i style="background:#FEB169" title="Candle Glow"></i><i style="background:#DDD5AA" title="Moonrise"></i><i style="background:#49397E" title="Velvet"></i><i style="background:#718592" title="Smoke"></i><i style="background:#EAADD7" title="Pink Haze"></i><i style="background:#D29862" title="Lamplight"></i><i style="background:#444683" title="Nightshade"></i></div></div>
+    <div class="bx"><h3>Deep Forest</h3><div class="chips" role="img" aria-label="New Shoot, Lichen, Fox, Morning Mist, Toadstool, Wild Honey, Stream, Hollow Log, Heather, Acorn, Bark Shadow, Clearing"><i style="background:#7DC87E" title="New Shoot"></i><i style="background:#C7D889" title="Lichen"></i><i style="background:#CE6D27" title="Fox"></i><i style="background:#AAB6C0" title="Morning Mist"></i><i style="background:#D87974" title="Toadstool"></i><i style="background:#BFA52B" title="Wild Honey"></i><i style="background:#779E99" title="Stream"></i><i style="background:#6E5732" title="Hollow Log"></i><i style="background:#A885A7" title="Heather"></i><i style="background:#E69A41" title="Acorn"></i><i style="background:#614C3A" title="Bark Shadow"></i><i style="background:#7FA65B" title="Clearing"></i></div></div>
+    <div class="bx"><h3>Candy Shop</h3><div class="chips" role="img" aria-label="Grape Fizz, Candyfloss, Blue Raspberry, Sugar Paper, Blackcurrant, Plum Drop, Blue Whistle, Cherry Cola, Marshmallow, Parma Violet, Fudge, Sugared Almond"><i style="background:#5E4BBD" title="Grape Fizz"></i><i style="background:#FB6692" title="Candyfloss"></i><i style="background:#5992C6" title="Blue Raspberry"></i><i style="background:#6B91E5" title="Sugar Paper"></i><i style="background:#983A76" title="Blackcurrant"></i><i style="background:#7B3F73" title="Plum Drop"></i><i style="background:#4471CB" title="Blue Whistle"></i><i style="background:#8A3740" title="Cherry Cola"></i><i style="background:#D4C8D4" title="Marshmallow"></i><i style="background:#6C4294" title="Parma Violet"></i><i style="background:#D6B59A" title="Fudge"></i><i style="background:#9E85D5" title="Sugared Almond"></i></div></div>
+    <div class="bx"><h3>Canyon</h3><div class="chips" role="img" aria-label="Dry Riverbed, Lizard Rock, Night Ridge, Adobe, Prickly Pear, Desert Pool, Dusky Mesa, Storm Coming, Purple Shale, Juniper, Agave, Dry Grass"><i style="background:#816A3F" title="Dry Riverbed"></i><i style="background:#444843" title="Lizard Rock"></i><i style="background:#3C3643" title="Night Ridge"></i><i style="background:#965540" title="Adobe"></i><i style="background:#449D72" title="Prickly Pear"></i><i style="background:#67C1BB" title="Desert Pool"></i><i style="background:#906B87" title="Dusky Mesa"></i><i style="background:#584863" title="Storm Coming"></i><i style="background:#746174" title="Purple Shale"></i><i style="background:#668055" title="Juniper"></i><i style="background:#A9BB61" title="Agave"></i><i style="background:#B7C392" title="Dry Grass"></i></div></div>
+    <div class="bx"><h3>Northern Lights</h3><div class="chips" role="img" aria-label="First Frost, Low Sun, Cold Water, Polar Rose, Green Frost, Midwinter, Aurora Glow, Solar Wind, Sea Ice, Still Bay, Deep Ice, Last Light"><i style="background:#C8E7F6" title="First Frost"></i><i style="background:#FFDC86" title="Low Sun"></i><i style="background:#2F9397" title="Cold Water"></i><i style="background:#CC68B5" title="Polar Rose"></i><i style="background:#ADF3D3" title="Green Frost"></i><i style="background:#1F2A5E" title="Midwinter"></i><i style="background:#7FEBBB" title="Aurora Glow"></i><i style="background:#BE75EB" title="Solar Wind"></i><i style="background:#3AAD9C" title="Sea Ice"></i><i style="background:#357B79" title="Still Bay"></i><i style="background:#2E5062" title="Deep Ice"></i><i style="background:#BD7CCC" title="Last Light"></i></div></div>
+    <div class="bx"><h3>Spice Market</h3><div class="chips" role="img" aria-label="Blue Tile, Silk Thread, Roasted Clove, Harissa, Bay Leaf, Sumac, Saffron Rice, Rose Syrup, Chilli Oil, Dried Mint, Blood Orange, Market Awning"><i style="background:#6480CC" title="Blue Tile"></i><i style="background:#402972" title="Silk Thread"></i><i style="background:#5A2A1E" title="Roasted Clove"></i><i style="background:#B95639" title="Harissa"></i><i style="background:#5E6A3E" title="Bay Leaf"></i><i style="background:#B54363" title="Sumac"></i><i style="background:#F7B935" title="Saffron Rice"></i><i style="background:#DF4888" title="Rose Syrup"></i><i style="background:#DA3E2B" title="Chilli Oil"></i><i style="background:#456358" title="Dried Mint"></i><i style="background:#E65B56" title="Blood Orange"></i><i style="background:#53789D" title="Market Awning"></i></div></div>
+    <div class="bx"><h3>Stardust</h3><div class="chips" role="img" aria-label="Comet Tail, Pink Nova, Ultraviolet, Alien Moss, Saturn Rings, Moon Rose, Red Giant, Supernova, Wormhole, Quasar, Starfruit, Twilight Orbit"><i style="background:#D1F677" title="Comet Tail"></i><i style="background:#E888EB" title="Pink Nova"></i><i style="background:#8E63DF" title="Ultraviolet"></i><i style="background:#68DA65" title="Alien Moss"></i><i style="background:#D9B863" title="Saturn Rings"></i><i style="background:#C46D8B" title="Moon Rose"></i><i style="background:#CB4652" title="Red Giant"></i><i style="background:#E070E5" title="Supernova"></i><i style="background:#A442D5" title="Wormhole"></i><i style="background:#D554DD" title="Quasar"></i><i style="background:#95E685" title="Starfruit"></i><i style="background:#615690" title="Twilight Orbit"></i></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>On your phone</h2>
+  <p class="sub">There's a new colour every day, the same for everyone, and a Studio for when you don't want a target.</p>
+  <div class="shots" tabindex="0" role="region" aria-label="Screenshots"><figure><img src="../assets/dollop/screen-1.webp" alt="" width="540" height="999" loading="lazy"><figcaption>Stir until it all turns one colour</figcaption></figure><figure><img src="../assets/dollop/screen-2.webp" alt="" width="540" height="999" loading="lazy"><figcaption>Every drop changes the mix</figcaption></figure><figure><img src="../assets/dollop/screen-3.webp" alt="" width="540" height="999" loading="lazy"><figcaption>Win a card for your colour</figcaption></figure><figure><img src="../assets/dollop/screen-4.webp" alt="" width="540" height="999" loading="lazy"><figcaption>Ten paint boxes to open</figcaption></figure><figure><img src="../assets/dollop/screen-5.webp" alt="" width="540" height="999" loading="lazy"><figcaption>The Studio has no target at all</figcaption></figure><figure><img src="../assets/dollop/screen-6.webp" alt="" width="540" height="999" loading="lazy"><figcaption>Your swatch book keeps the recipes</figcaption></figure></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What it costs</h2>
+  <dl class="cost">
+    <div><dt>Free, with ads</dt><dd>After your first few colours there is a small banner, and a short ad about every five levels.</dd></div>
+    <div><dt>One purchase removes them</dt><dd>Pay once and the ads are gone for good. Every hint is free too.</dd></div>
+    <div><dt>No timers, no lives</dt><dd>Take as long as you like, and undo any drop.</dd></div>
+    <div><dt>Plays offline</dt><dd>There's no account to make. The world ranking is optional and needs a connection.</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 MB Apps Co.</span><span><a href="privacy-policy.html">Privacy policy</a> · <a href="mailto:mbapps.co@gmail.com">mbapps.co@gmail.com</a></span></div></footer>
+<script>
+document.getElementById('go').onclick = () => {
+  const f = document.createElement('iframe');
+  f.src = 'demo.html'; f.title = 'Dollop, playable demo'; f.allow = 'autoplay';
+  document.getElementById('phone').replaceChildren(f);
+  f.onload = () => f.contentWindow.focus();
+};
+</script>
+</body>
+</html>

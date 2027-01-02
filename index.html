@@ -21,7 +21,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://mbappsco.github.io/#org","name":"MB Apps Co.","url":"https://mbappsco.github.io/","logo":"https://mbappsco.github.io/assets/logo.svg","email":"mbapps.co@gmail.com"},
- {"@type":"MobileApplication","name":"Dollop: Colour Mixing Game","url":"https://play.google.com/store/apps/details?id=app.dollop.mix","image":"https://mbappsco.github.io/assets/dollop.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=app.dollop.mix","publisher":{"@id":"https://mbappsco.github.io/#org"}},
+ {"@type":"MobileApplication","name":"Dollop: Colour Mixing Game","url":"https://mbappsco.github.io/dollop/","image":"https://mbappsco.github.io/assets/dollop.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=app.dollop.mix","publisher":{"@id":"https://mbappsco.github.io/#org"}},
  {"@type":"MobileApplication","name":"Duck Duck Fly: Circle Puzzle","url":"https://mbappsco.github.io/duck-duck-fly/","image":"https://mbappsco.github.io/assets/duck-duck-fly.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.slowroom.app","publisher":{"@id":"https://mbappsco.github.io/#org"}},
  {"@type":"MobileApplication","name":"Cozy Cart","url":"https://mbappsco.github.io/spot-dash/","image":"https://mbappsco.github.io/assets/cozy-cart.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.spotdash.game","publisher":{"@id":"https://mbappsco.github.io/#org"}},
  {"@type":"MobileApplication","name":"Tight Spot: Parking Practice","url":"https://play.google.com/store/apps/details?id=com.mbappsco.tightspot","image":"https://mbappsco.github.io/assets/tight-spot.png","operatingSystem":"Android","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":"https://play.google.com/store/apps/details?id=com.mbappsco.tightspot","publisher":{"@id":"https://mbappsco.github.io/#org"}},
@@ -261,7 +261,7 @@ footer ul a{display:inline-block;padding:4px 0}
 .dlp-play{display:inline-flex;align-items:center;gap:8px;background:#3a3452;color:#fff;text-decoration:none;border-radius:99px;padding:9px 16px;font-weight:800;font-size:14px;transition:transform .12s}
 .dlp-play:hover{transform:translateY(-2px)}
 .dlp-play svg{width:18px;height:18px}
-.dlp-ads{font-size:13px;font-weight:600;color:#625b76}
+.dlp-more{font-size:14px;font-weight:800;color:#a8480a;text-decoration:none}.dlp-more:hover{text-decoration:underline}
 .dlp a:focus-visible{outline-color:#a8480a}
 @media (prefers-color-scheme:dark){.dlp{box-shadow:0 6px 0 #b85c12,0 18px 36px -14px rgba(0,0,0,.6)}}
 @media (prefers-reduced-motion:reduce){.dlp-slab .dlp-mix,.dlp-say b{animation:none}.dlp-slab .dlp-mix:nth-child(4),.dlp-say b{opacity:0}.dlp-slab .dlp-mix:nth-child(3){opacity:1}.dlp-say b:nth-child(2){opacity:1}.dlp-play{transition:none}}
@@ -573,7 +573,7 @@ footer ul a{display:inline-block;padding:4px 0}
       <li><a href="kiraya/" title="Kiraya"><img src="assets/kiraya.png" alt="Kiraya" width="132" height="132"></a></li>
       <li><a href="fart-together/" title="Fart, Race, Laugh Together"><img src="assets/fart-race-laugh-together.png" alt="Fart, Race, Laugh Together" width="132" height="132"></a></li>
       <li><a href="optokinetic-drum/" title="Optokinetic Drum"><img src="assets/optokinetic-drum.png" alt="Optokinetic Drum" width="132" height="132"></a></li>
-      <li><a href="https://play.google.com/store/apps/details?id=app.dollop.mix" title="Dollop"><img src="assets/dollop.png" alt="Dollop" width="132" height="132"></a></li>
+      <li><a href="dollop/" title="Dollop"><img src="assets/dollop.png" alt="Dollop" width="132" height="132"></a></li>
       <li><a href="stillpoint/" title="Stillpoint"><img src="assets/stillpoint.png" alt="Stillpoint" width="132" height="132"></a></li>
   </ul>
 </div>
@@ -583,7 +583,7 @@ footer ul a{display:inline-block;padding:4px 0}
   <p class="lead">A colour to mix, a pond to clear, a basket to pack, a car to park, a tower to topple, a river to race and a night shift to survive.</p>
   <div class="grid six">
     <article class="dlp" id="dollop" aria-labelledby="dlp-title">
-      <a class="dlp-slab" href="https://play.google.com/store/apps/details?id=app.dollop.mix" tabindex="-1" aria-hidden="true">
+      <a class="dlp-slab" href="dollop/" tabindex="-1" aria-hidden="true">
         <img class="dlp-mix" src="assets/dollop/mix-1.webp" alt="" width="960" height="306" loading="lazy"><img class="dlp-mix" src="assets/dollop/mix-2.webp" alt="" width="960" height="306" loading="lazy"><img class="dlp-mix" src="assets/dollop/mix-3.webp" alt="" width="960" height="306" loading="lazy"><img class="dlp-mix" src="assets/dollop/mix-4.webp" alt="" width="960" height="306" loading="lazy">
         <svg class="dlp-drip" viewBox="0 0 400 34" preserveAspectRatio="none"><path fill="#ff9133" d="M0 0h400v13c-14 0-16 9-30 9s-17-10-34-10-15 19-31 19-15-17-33-17-19 7-36 7-17-10-35-10-16 14-32 14-17-13-35-13-16 21-32 21-15-20-33-20-18 9-35 9-17-9-32-9-17 6-32 6z"/></svg>
         <span class="dlp-say"><b>Drop it in</b><b>Stir it up</b><b>97% match</b></span>
@@ -591,12 +591,12 @@ footer ul a{display:inline-block;padding:4px 0}
       </a>
       <div class="dlp-body">
         <p class="dlp-kicker">New · Colour mixing</p>
-        <h3 id="dlp-title"><a href="https://play.google.com/store/apps/details?id=app.dollop.mix">Dollop</a></h3>
+        <h3 id="dlp-title"><a href="dollop/">Dollop</a></h3>
         <p>Drop thick paint on a marble slab and stir it with a painting knife until it matches the colour above.</p>
         <ul class="dlp-tags" aria-label="Highlights"><li>120 colours</li><li>Daily colour</li><li>World ranking</li></ul>
         <div class="dlp-cta">
           <a class="dlp-play" href="https://play.google.com/store/apps/details?id=app.dollop.mix"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.6v18.8c0 .5.5.8.9.6l16.3-9.4c.4-.3.4-.9 0-1.2L4.9 2c-.4-.2-.9.1-.9.6z"/></svg>Google Play</a>
-          <span class="dlp-ads">Has ads you can remove</span>
+          <a class="dlp-more" href="dollop/">Mix some here <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
